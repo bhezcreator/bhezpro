@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/12_favicon.svg') }}">
     <title>{{ $title ?? config('app.name', 'KETECH') }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -76,18 +76,9 @@
 
                 <a href="{{ url('/dashboard') }}" class="flex items-center gap-3">
 
-                    <div
-                        class="w-10 h-10 rounded-xl bg-[#009FFF] flex items-center justify-center shadow-lg shadow-[#009FFF]/20">
-                        <span class="text-xl font-black text-white">B</span>
-                    </div>
-
-                    <div>
-                        <span class="text-xl font-extrabold tracking-tight">
-                            BHEZPRO<span class="text-[#009FFF]">.</span>
-                        </span>
-                        <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                            Administration
-                        </p>
+                    <div class="flex items-center justify-center bg-white p-1">
+                        <img src="{{ asset('images/02_logo.svg') }}" alt="Logo BHEZPRO"
+                            class="h-12 w-auto object-contain">
                     </div>
 
                 </a>

@@ -15,7 +15,7 @@
             <label for="email" class="block text-sm font-medium text-slate-700">Adresse e-mail</label>
             <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                 autocomplete="username"
-                class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                class="mt-1 block w-full border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
             @error('email')
                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror
@@ -23,7 +23,7 @@
 
         <!-- Bouton de soumission -->
         <button type="submit"
-            class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
+            class="w-full cursor-pointer bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
             Envoyer le lien de réinitialisation
         </button>
     </form>

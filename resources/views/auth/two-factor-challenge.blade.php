@@ -23,7 +23,7 @@
                 <label for="code" class="block text-sm font-medium text-slate-700">Code d'authentification</label>
                 <input id="code" type="text" inputmode="numeric" name="code" x-ref="code" autofocus
                     autocomplete="one-time-code"
-                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                    class="mt-1 block w-full cursor-pointer border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                 @error('code')
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
@@ -34,7 +34,7 @@
                 <label for="recovery_code" class="block text-sm font-medium text-slate-700">Code de récupération</label>
                 <input id="recovery_code" type="text" name="recovery_code" x-ref="recovery_code"
                     autocomplete="one-time-code"
-                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                    class="mt-1 block w-full cursor-pointer border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                 @error('recovery_code')
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
@@ -42,7 +42,7 @@
 
             <!-- Bouton de soumission -->
             <button type="submit"
-                class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
+                class="w-full cursor-pointer bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
                 Se connecter
             </button>
         </form>
