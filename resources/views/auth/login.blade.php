@@ -44,7 +44,7 @@
 
         <!-- Bouton de soumission -->
         <button type="submit"
-            class="w-full cursor-pointer bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
+            class="w-full cursor-pointer px-4 py-2.5 text-sm font-semibold text-white bg-[#0756B5] hover:bg-[#009FFF] shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition">
             Se connecter
         </button>
     </form>

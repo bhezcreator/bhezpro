@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title') | KETECH</title>
+    <title>@yield('title') | BHEZPRO</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -31,18 +31,16 @@
         <div class="relative z-10 w-full max-w-2xl text-center">
 
             {{-- Logo --}}
-            <a href="/" class="inline-flex items-center gap-3 mb-10 group">
+            <div class="text-center shadow-[0_20px_60px_rgba(7,26,53,0.08)] bg-white border border-white/50 p-2">
+                <a href="/" class="inline-flex items-center gap-3 group">
 
-                <div
-                    class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#071A35] text-white shadow-lg group-hover:bg-[#0756B5] transition-colors duration-300">
-                    <span class="text-xl font-black">K</span>
-                </div>
+                    <div class="flex items-center justify-center p-2">
+                        <img src="{{ asset('images/02_logo.svg') }}" alt="Logo BHEZPRO" width="64" height="64"
+                            class="h-16 w-auto object-contain">
+                    </div>
+                </a>
+            </div>
 
-                <span class="text-2xl font-extrabold tracking-tight text-[#071A35]">
-                    KETECH<span class="text-[#009FFF]">.</span>
-                </span>
-
-            </a>
 
             {{-- Content card --}}
             <div
@@ -58,7 +56,7 @@
 
                 {{-- Back home --}}
                 <a href="/"
-                    class="inline-flex items-center justify-center gap-2 mt-10 px-6 py-3 rounded-xl bg-[#0756B5] hover:bg-[#009FFF] text-white text-sm font-semibold shadow-lg shadow-[#0756B5]/15 transition-all duration-300">
+                    class="inline-flex items-center justify-center gap-2 mt-10 px-6 py-3 bg-[#0756B5] hover:bg-[#009FFF] text-white text-sm font-semibold shadow-lg shadow-[#0756B5]/15 transition-all duration-300">
 
                     Retour à l'accueil
 
@@ -73,15 +71,14 @@
             </div>
 
             {{-- Footer --}}
-            <footer class="mt-8">
+            <div class="mt-7 text-center">
                 <p class="text-xs text-slate-400">
-                    &copy; {{ date('Y') }} KETECH. Tous droits réservés.
+                    © {{ date('Y') }} BHEZPRO. Tous droits réservés.
                 </p>
-
-                <p class="text-xs text-slate-400 mt-1">
-                    Technologie · Innovation · Performance
+                <p class="mt-1 text-xs text-slate-400">
+                    BUILD · CREATE · INNOVATE
                 </p>
-            </footer>
+            </div>
 
         </div>
 

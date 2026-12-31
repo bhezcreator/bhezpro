@@ -2,9 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::livewire('/', 'site.home')->name('welcome');
+Route::livewire('/a-propos', 'site.about')->name('about');
+Route::livewire('/services', 'site.services')->name('site.services');
+Route::livewire('/realisations', 'site.portfolio')->name('site.portfolio');
+Route::livewire('/contact', 'site.contact')->name('site.contact');
+Route::livewire('/devis', 'site.quote')->name('quote');
+Route::livewire('/temoignages', 'site.testimonials')->name('testimonials');
+Route::livewire('/faq', 'site.faq')->name('faq');
+Route::livewire('/expertise', 'site.expertise')->name('expertise');
 
 Route::middleware(['auth'])->group(function () {
     Route::livewire('/home', 'admin.home')

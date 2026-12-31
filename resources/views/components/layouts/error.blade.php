@@ -68,20 +68,16 @@
         <div class="relative z-10 w-full max-w-lg">
 
             {{-- Logo --}}
-            <div class="flex justify-center mb-8">
+            <div class="text-center shadow-[0_20px_60px_rgba(7,26,53,0.08)] bg-white border border-white/50 p-2">
                 <a href="/" class="inline-flex items-center gap-3 group">
 
-                    <div
-                        class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#071A35] text-white shadow-lg group-hover:bg-[#0756B5] transition-colors duration-300">
-                        <span class="text-xl font-black">K</span>
+                    <div class="flex items-center justify-center p-2">
+                        <img src="{{ asset('images/02_logo.svg') }}" alt="Logo BHEZPRO" width="64" height="64"
+                            class="h-16 w-auto object-contain">
                     </div>
-
-                    <span class="text-2xl font-extrabold tracking-tight text-[#071A35]">
-                        KETECH<span class="text-[#009FFF]">.</span>
-                    </span>
-
                 </a>
             </div>
+
 
             {{-- Carte d'erreur --}}
             <div
@@ -155,13 +151,12 @@
             </div>
 
             {{-- Footer --}}
-            <div class="mt-8 text-center">
+            <div class="mt-7 text-center">
                 <p class="text-xs text-slate-400">
-                    &copy; {{ date('Y') }} KETECH. Tous droits réservés.
+                    © {{ date('Y') }} BHEZPRO. Tous droits réservés.
                 </p>
-
-                <p class="text-xs text-slate-400 mt-1">
-                    Technologie · Innovation · Performance
+                <p class="mt-1 text-xs text-slate-400">
+                    BUILD · CREATE · INNOVATE
                 </p>
             </div>
 

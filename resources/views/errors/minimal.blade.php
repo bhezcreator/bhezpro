@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title') | KETECH</title>
+    <title>@yield('title') | BHEZPRO</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -31,31 +31,27 @@
         <div class="relative z-10 w-full max-w-2xl">
 
             {{-- Logo --}}
-            <div class="flex justify-center mb-10">
+            <div class="text-center shadow-[0_20px_60px_rgba(7,26,53,0.08)] bg-white border border-white/50 p-2">
                 <a href="/" class="inline-flex items-center gap-3 group">
 
-                    <div
-                        class="w-12 h-12 flex items-center justify-center rounded-xl bg-[#071A35] text-white shadow-lg group-hover:bg-[#0756B5] transition-colors duration-300">
-                        <span class="text-xl font-black">K</span>
+                    <div class="flex items-center justify-center p-2">
+                        <img src="{{ asset('images/02_logo.svg') }}" alt="Logo BHEZPRO" width="64" height="64"
+                            class="h-16 w-auto object-contain">
                     </div>
-
-                    <span class="text-2xl font-extrabold tracking-tight text-[#071A35]">
-                        KETECH<span class="text-[#009FFF]">.</span>
-                    </span>
-
                 </a>
             </div>
 
+
             {{-- Error card --}}
             <div
-                class="bg-white/95 backdrop-blur-xl rounded-3xl px-6 py-10 sm:px-10 sm:py-12 border border-white shadow-[0_20px_60px_rgba(7,26,53,0.08)]">
+                class="bg-white/95 backdrop-blur-xl px-6 py-10 sm:px-10 sm:py-12 border border-white shadow-[0_20px_60px_rgba(7,26,53,0.08)]">
 
                 <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
 
                     {{-- HTTP Code --}}
                     <div class="shrink-0">
 
-                        <div class="w-24 h-24 rounded-2xl bg-[#009FFF]/10 flex items-center justify-center">
+                        <div class="w-24 h-24 bg-[#009FFF]/10 flex items-center justify-center">
 
                             <span class="text-3xl font-black tracking-tight text-[#0756B5]">
                                 @yield('code')
@@ -101,7 +97,7 @@
                     </p>
 
                     <a href="/"
-                        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0756B5] hover:bg-[#009FFF] text-white text-sm font-semibold shadow-lg shadow-[#0756B5]/15 transition-all duration-300">
+                        class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-[#0756B5] hover:bg-[#009FFF] text-white text-sm font-semibold shadow-lg shadow-[#0756B5]/15 transition-all duration-300">
 
                         Retour à l'accueil
 
@@ -119,17 +115,14 @@
             </div>
 
             {{-- Footer --}}
-            <footer class="mt-8 text-center">
-
+            <div class="mt-7 text-center">
                 <p class="text-xs text-slate-400">
-                    &copy; {{ date('Y') }} KETECH. Tous droits réservés.
+                    © {{ date('Y') }} BHEZPRO. Tous droits réservés.
                 </p>
-
-                <p class="text-xs text-slate-400 mt-1">
-                    Technologie · Innovation · Performance
+                <p class="mt-1 text-xs text-slate-400">
+                    BUILD · CREATE · INNOVATE
                 </p>
-
-            </footer>
+            </div>
 
         </div>
 
