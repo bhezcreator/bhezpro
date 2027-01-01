@@ -6,6 +6,7 @@ use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use App\Services\AdminMailService;
 
 new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPRO')] class extends Component {
     // Informations client
@@ -85,6 +86,18 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
             'status' => 'pending',
         ]);
 
+        $mailer->send($data['email'], [
+            'title' => 'Nouvelle demande de devis',
+            'subject' => 'Demande de devis de ' . $data['name'],
+            'details' => [
+                'Nom' => $data['name'],
+                'Téléphone' => $data['phone'],
+                'Service' => $data['service'],
+                'Budget' => $data['budget'],
+                'Description' => $data['description'],
+            ],
+        ]);
+
         session()->flash('success', 'Votre demande de devis a été envoyée avec succès. Notre équipe vous contactera prochainement.');
 
         $this->reset(['name', 'company', 'email', 'phone', 'service_id', 'description', 'budget', 'timeline', 'consent']);
@@ -162,7 +175,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                 <div class="quote-benefits">
 
                     <div class="quote-benefit">
-                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-icon"><i class="fa-solid fa-check"></i></span>
 
                         <div>
                             <h3>Étude de votre besoin</h3>
@@ -171,7 +184,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                     </div>
 
                     <div class="quote-benefit">
-                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-icon"><i class="fa-solid fa-check"></i></span>
 
                         <div>
                             <h3>Proposition personnalisée</h3>
@@ -180,7 +193,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                     </div>
 
                     <div class="quote-benefit">
-                        <span class="benefit-icon">✓</span>
+                        <span class="benefit-icon"><i class="fa-solid fa-check"></i></span>
 
                         <div>
                             <h3>Accompagnement professionnel</h3>
@@ -202,7 +215,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                         </p>
 
                         <a href="{{ url('/contact') }}" wire:navigate>
-                            Nous contacter →
+                            Nous contacter <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
 
@@ -223,7 +236,8 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                     <h2>Présentez-nous votre projet</h2>
 
                     <p>
-                        Les champs marqués d'un astérisque (*) sont obligatoires.
+                        Les champs marqués d'un astérisque (<i class="fa-solid fa-asterisk"
+                            style="color: #ff0000;"></i>) sont obligatoires.
                     </p>
 
                 </div>
@@ -251,7 +265,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field">
 
                                 <label for="clientName">
-                                    Nom complet *
+                                    Nom complet <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <input type="text" id="clientName" wire:model="name" placeholder="Votre nom complet"
@@ -287,7 +301,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field">
 
                                 <label for="clientEmail">
-                                    Adresse email *
+                                    Adresse email <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <input type="email" id="clientEmail" wire:model="email"
@@ -305,7 +319,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field">
 
                                 <label for="clientPhone">
-                                    Téléphone *
+                                    Téléphone <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <input type="tel" id="clientPhone" wire:model="phone" placeholder="+243 ..."
@@ -344,7 +358,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field full-width">
 
                                 <label for="projectType">
-                                    Type de projet *
+                                    Type de projet <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <select id="projectType" wire:model="service_id">
@@ -373,7 +387,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field full-width">
 
                                 <label for="description">
-                                    Description du projet *
+                                    Description du projet <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <textarea id="description" wire:model="description" rows="5"
@@ -412,7 +426,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field">
 
                                 <label for="budget">
-                                    Budget estimatif *
+                                    Budget estimatif <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <select id="budget" wire:model="budget">
@@ -459,7 +473,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
                             <div class="quote-field">
 
                                 <label for="timeline">
-                                    Délai souhaité *
+                                    Délai souhaité <i class="fa-solid fa-asterisk" style="color: #ff0000;"></i>
                                 </label>
 
                                 <select id="timeline" wire:model="timeline">
@@ -512,7 +526,8 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
 
                             <span>
                                 J'accepte que mes informations soient utilisées
-                                pour le traitement de ma demande de devis. *
+                                pour le traitement de ma demande de devis. <i class="fa-solid fa-asterisk"
+                                    style="color: #ff0000;"></i>
                             </span>
 
                         </label>
@@ -539,7 +554,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
 
                             <span wire:loading.remove wire:target="submit">
                                 Envoyer ma demande
-                                <span>→</span>
+                                <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                             </span>
 
                             <span wire:loading wire:target="submit">
@@ -585,7 +600,7 @@ new #[Layout('components.layouts.public')] #[Title('Demander un devis — BHEZPR
             </p>
 
             <a href="{{ url('/contact') }}" wire:navigate class="btn btn-light">
-                Nous contacter <span>→</span>
+                Nous contacter <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </a>
 
         </div>

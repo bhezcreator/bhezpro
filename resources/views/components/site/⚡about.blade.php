@@ -49,13 +49,13 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 <div class="about-image-main">
                     <div class="about-image-content">
                         <span class="about-symbol">B.</span>
-                        <span>THINK DIGITAL.</span>
-                        <strong>BUILD THE FUTURE.</strong>
+                        <span>PENSER LE NUMÉRIQUE.</span>
+                        <strong>CONSTRUIRE L’AVENIR.</strong>
                     </div>
                 </div>
 
                 <div class="about-floating-box">
-                    <span>✦</span>
+                    <span><i class="fa-solid fa-star"></i></span>
                     <div>
                         <strong>BHEZPRO</strong>
                         <small>Innovation digitale</small>
@@ -90,7 +90,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </p>
 
                 <a href="{{ url('/services') }}" wire:navigate class="text-link">
-                    Découvrir nos services ↗
+                    Découvrir nos services <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
@@ -111,7 +111,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
             <div class="mission-grid">
 
                 <article class="mission-card reveal">
-                    <div class="mission-icon">◎</div>
+                    <div class="mission-icon"><i class="fa-solid fa-circle-dot"></i></div>
                     <span class="mission-number">01 / MISSION</span>
 
                     <h3>Notre mission</h3>
@@ -125,7 +125,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </article>
 
                 <article class="mission-card vision-card reveal">
-                    <div class="mission-icon">✧</div>
+                    <div class="mission-icon"><i class="fa-solid fa-circle"></i></div>
                     <span class="mission-number">02 / VISION</span>
 
                     <h3>Notre vision</h3>
@@ -158,7 +158,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
             <div class="values-grid">
 
                 <article class="value-card reveal">
-                    <span class="value-icon">✦</span>
+                    <span class="value-icon"><i class="fa-solid fa-asterisk"></i></span>
                     <span class="value-number">01</span>
                     <h3>Innovation</h3>
                     <p>
@@ -169,7 +169,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </article>
 
                 <article class="value-card reveal">
-                    <span class="value-icon">◈</span>
+                    <span class="value-icon"><i class="fa-solid fa-square"></i></span>
                     <span class="value-number">02</span>
                     <h3>Excellence</h3>
                     <p>
@@ -179,7 +179,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </article>
 
                 <article class="value-card reveal">
-                    <span class="value-icon">◇</span>
+                    <span class="value-icon"><i class="fa-solid fa-diamond"></i></span>
                     <span class="value-number">03</span>
                     <h3>Engagement</h3>
                     <p>
@@ -189,7 +189,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </article>
 
                 <article class="value-card reveal">
-                    <span class="value-icon">◎</span>
+                    <span class="value-icon"><i class="fa-solid fa-circle"></i></span>
                     <span class="value-number">04</span>
                     <h3>Créativité</h3>
                     <p>
@@ -227,7 +227,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </p>
 
                 <a href="{{ url('/contact') }}" wire:navigate class="btn btn-primary">
-                    Travaillons ensemble ↗
+                    Travaillons ensemble <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
@@ -290,7 +290,7 @@ new #[Layout('components.layouts.public'), Title('À propos — BHEZPRO')] class
                 </p>
 
                 <a href="{{ url('/devis') }}" wire:navigate class="btn btn-light">
-                    Présenter mon projet <span>↗</span>
+                    Présenter mon projet <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
 
             </div>

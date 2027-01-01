@@ -189,7 +189,8 @@ new #[Layout('components.layouts.public'), Title('Réalisations — BHEZPRO')] c
                                         class="portfolio-type">{{ Str::upper($project->client ?: $project->category) }}</span>
                                     <h3>{{ $project->title }}</h3>
                                 </div>
-                                <span class="portfolio-arrow">↗</span>
+                                <span class="portfolio-arrow"> <i
+                                        class="fa-solid fa-arrow-up-right-from-square"></i></span>
                             </div>
 
                             <p>{{ Str::limit($project->description, 150) }}</p>
@@ -265,7 +266,7 @@ new #[Layout('components.layouts.public'), Title('Réalisations — BHEZPRO')] c
                 </p>
 
                 <a href="{{ url('/devis') }}" wire:navigate class="btn btn-light">
-                    Présenter mon projet <span>↗</span>
+                    Présenter mon projet <span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
 
             </div>

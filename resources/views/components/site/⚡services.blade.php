@@ -98,10 +98,14 @@ new #[Layout('components.layouts.public'), Title('Services — BHEZPRO')] class 
                     <article class="catalog-card reveal" wire:key="service-{{ $service->id }}">
                         <div class="catalog-card-top">
                             <span class="catalog-icon">
-                                @if (str_starts_with((string) $service->icon, 'la'))
-                                    <i class="{{ $service->icon }}" aria-hidden="true"></i>
+                                @if ($service->icon)
+                                    @if (str_starts_with($service->icon, 'la') || str_contains($service->icon, 'fa-'))
+                                        <i class="{{ $service->icon }}" aria-hidden="true"></i>
+                                    @else
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                    @endif
                                 @else
-                                    {{ $service->icon ?: '✦' }}
+                                    <i class="fa-solid fa-star" aria-hidden="true"></i>
                                 @endif
                             </span>
                             <span class="catalog-number">{{ sprintf('%02d', $loop->iteration) }}</span>
@@ -112,7 +116,7 @@ new #[Layout('components.layouts.public'), Title('Services — BHEZPRO')] class 
                         <p>{{ $service->excerpt ?: Str::limit($service->description, 160) }}</p>
 
                         <a href="{{ url('/devis') }}?service={{ $service->slug }}" wire:navigate>
-                            Demander un devis <span>↗</span>
+                            Demander un devis <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                         </a>
                     </article>
                 @empty
@@ -143,7 +147,7 @@ new #[Layout('components.layouts.public'), Title('Services — BHEZPRO')] class 
                 </p>
 
                 <a href="{{ url('/contact') }}" wire:navigate class="btn btn-primary">
-                    Discuter de votre projet ↗
+                    Discuter de votre projet <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
@@ -183,35 +187,5 @@ new #[Layout('components.layouts.public'), Title('Services — BHEZPRO')] class 
 
             </div>
         </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="portfolio-cta section-padding">
-
-        <div class="container">
-
-            <div class="portfolio-cta-content reveal">
-
-                <span class="section-tag">
-                    VOTRE PROCHAIN PROJET
-                </span>
-
-                <h2>
-                    Vous avez un projet ?
-                    <span>Construisons-le ensemble.</span>
-                </h2>
-
-                <p>
-                    Expliquez-nous votre besoin et obtenez une proposition adaptée.
-                </p>
-
-                <a href="{{ url('/devis') }}" wire:navigate class="btn btn-light">
-                    Demander un devis <span>↗</span>
-                </a>
-
-            </div>
-
-        </div>
-
     </section>
 </div>

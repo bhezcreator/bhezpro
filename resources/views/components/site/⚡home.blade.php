@@ -20,7 +20,7 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
             <div class="hero-text reveal">
                 <span class="eyebrow">
                     <span class="status-dot"></span>
-                    STUDIO DIGITAL & TECHNOLOGIQUE
+                    STUDIO DIGITAL ET TECHNOLOGIQUE
                 </span>
 
                 <h1>
@@ -38,7 +38,7 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
 
                 <div class="hero-actions">
                     <a href="{{ url('/devis') }}" wire:navigate class="btn btn-primary">
-                        Démarrer un projet <span>↗</span>
+                        Démarrer un projet <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                     <a href="{{ url('/realisations') }}" wire:navigate class="btn btn-outline">
                         Découvrir nos projets
@@ -69,25 +69,27 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
                 <div class="floating-card card-code">
                     <span class="card-icon">&lt;/&gt;</span>
                     <div>
-                        <strong>Development</strong>
-                        <small>Clean & Modern Code</small>
+                        <strong>Développement</strong>
+                        <small>Un code propre et moderne</small>
                     </div>
                 </div>
 
                 <div class="floating-card card-design">
-                    <span class="design-icon">✦</span>
+                    <span class="design-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </span>
                     <div>
-                        <strong>Creative Design</strong>
-                        <small>Beautiful Experiences</small>
+                        <strong>Design créatif</strong>
+                        <small>Des expériences exceptionnelles</small>
                     </div>
                 </div>
 
-                <span class="visual-label">IDEAS INTO REALITY</span>
+                <span class="visual-label">DES IDÉES À LA RÉALITÉ</span>
             </div>
         </div>
 
         <div class="hero-bottom container">
-            <span>SCROLL TO EXPLORE</span>
+            <span>DÉFILER POUR EXPLORER</span>
             <span class="scroll-line"></span>
             <span>01 — 06</span>
         </div>
@@ -95,9 +97,24 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
 
     <div class="container">
         <div class="ticker">
-            <div class="ticker-track"><span>BHEZPRO DIGITAL STUDIO</span> · WEB DEVELOPMENT · <span>CREATIVE
-                    TECHNOLOGY</span> · UI / UX DESIGN · <span>BHEZPRO DIGITAL STUDIO</span> · WEB DEVELOPMENT ·
-                <span>CREATIVE TECHNOLOGY</span> · UI / UX DESIGN ·
+            <div class="ticker-track">
+
+                <span>BHEZPRO STUDIO DIGITAL</span>
+                · DÉVELOPPEMENT WEB
+                · <span>INNOVATION TECHNOLOGIQUE</span>
+                · DESIGN UI / UX
+                · SOLUTIONS E-COMMERCE
+                · APPLICATIONS MÉTIERS
+                · <span>TRANSFORMATION DIGITALE</span>
+                · MAINTENANCE & SUPPORT
+                · <span>BHEZPRO STUDIO DIGITAL</span>
+                · DÉVELOPPEMENT WEB
+                · <span>INNOVATION TECHNOLOGIQUE</span>
+                · DESIGN UI / UX
+                · SOLUTIONS E-COMMERCE
+                · APPLICATIONS MÉTIERS
+                · <span>TRANSFORMATION DIGITALE</span>
+                · MAINTENANCE & SUPPORT
             </div>
         </div>
     </div>
@@ -128,64 +145,14 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
                 </p>
 
                 <a href="{{ url('/a-propos') }}" wire:navigate class="text-link">
-                    En savoir plus sur BHEZPRO <span>↗</span>
+                    En savoir plus sur BHEZPRO <span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- SERVICES -->
-    <section class="services section-padding">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <span class="section-label">02 / NOS SERVICES</span>
-                    <h2>Des solutions pensées<br>pour <span>évoluer.</span></h2>
-                </div>
-
-                <a href="{{ url('/services') }}" wire:navigate class="text-link">
-                    Tous nos services ↗
-                </a>
-            </div>
-
-            <div class="services-grid">
-
-                <article class="service-card reveal">
-                    <span class="service-number">01</span>
-                    <div class="service-icon">⌘</div>
-                    <h3>Développement web</h3>
-                    <p>
-                        Des sites web professionnels, modernes,
-                        rapides et adaptés à tous les écrans.
-                    </p>
-                    <a href="{{ url('/services') }}" wire:navigate>En savoir plus ↗</a>
-                </article>
-
-                <article class="service-card featured reveal">
-                    <span class="service-number">02</span>
-                    <div class="service-icon">▣</div>
-                    <h3>Applications métiers</h3>
-                    <p>
-                        Des applications sur mesure pour automatiser
-                        et optimiser vos activités professionnelles.
-                    </p>
-                    <a href="{{ url('/services') }}" wire:navigate>En savoir plus ↗</a>
-                </article>
-
-                <article class="service-card reveal">
-                    <span class="service-number">03</span>
-                    <div class="service-icon">✳</div>
-                    <h3>UI/UX Design</h3>
-                    <p>
-                        Des interfaces intuitives qui associent
-                        esthétique, simplicité et efficacité.
-                    </p>
-                    <a href="{{ url('/services') }}" wire:navigate>En savoir plus ↗</a>
-                </article>
-
-            </div>
-        </div>
-    </section>
+    <livewire:frontend.featured-services />
 
     <!-- EXPERTISE -->
     <section class="expertise section-padding">
@@ -199,7 +166,7 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
                 </p>
 
                 <a href="{{ url('/expertise') }}" wire:navigate class="text-link">
-                    Découvrir notre expertise ↗
+                    Découvrir notre expertise <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
             </div>
 
@@ -215,48 +182,7 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
     </section>
 
     <!-- PORTFOLIO -->
-    <section class="portfolio section-padding">
-        <div class="container">
-            <div class="section-heading reveal">
-                <div>
-                    <span class="section-label">04 / NOS RÉALISATIONS</span>
-                    <h2>Le digital en <span>action.</span></h2>
-                </div>
-
-                <a href="{{ url('/realisations') }}" wire:navigate class="text-link">
-                    Voir tous les projets ↗
-                </a>
-            </div>
-
-            <div class="portfolio-grid">
-                <article class="project-card reveal">
-                    <div class="project-image project-one">
-                        <span class="project-placeholder">WEB PROJECT</span>
-                    </div>
-                    <div class="project-info">
-                        <div>
-                            <h3>Projet Digital 01</h3>
-                            <p>Site web professionnel</p>
-                        </div>
-                        <span>↗</span>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-two">
-                        <span class="project-placeholder">APP PROJECT</span>
-                    </div>
-                    <div class="project-info">
-                        <div>
-                            <h3>Projet Digital 02</h3>
-                            <p>Application de gestion</p>
-                        </div>
-                        <span>↗</span>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+    <livewire:frontend.featured-realisations />
 
     <!-- PROCESS -->
     <section class="process section-padding">
@@ -305,30 +231,30 @@ new #[Layout('components.layouts.public'), Title('BHEZPRO — Créons le digital
                 <h2>Un partenaire pour <span>concrétiser vos idées.</span></h2>
                 <p>Nous associons développement et design pour créer des solutions utiles à votre activité.</p>
                 <a href="{{ url('/devis') }}" wire:navigate class="btn btn-primary">Demander un devis
-                    <span>→</span></a>
+                    <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
             </div>
 
             <div class="why-kedev-cards">
                 <article class="why-card reveal">
-                    <span class="why-icon" aria-hidden="true">✦</span>
+                    <span class="why-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
                     <h3>Des solutions sur mesure</h3>
                     <p>Chaque solution part de vos objectifs, de vos contraintes et de votre budget.</p>
                 </article>
 
                 <article class="why-card reveal">
-                    <span class="why-icon" aria-hidden="true">⚙</span>
+                    <span class="why-icon" aria-hidden="true"><i class="fa-solid fa-gear"></i></span>
                     <h3>Des technologies adaptées</h3>
                     <p>Nous choisissons les outils selon le besoin du projet, pas selon la mode.</p>
                 </article>
 
                 <article class="why-card reveal">
-                    <span class="why-icon" aria-hidden="true">◈</span>
+                    <span class="why-icon" aria-hidden="true"><i class="fa-solid fa-paint-brush"></i></span>
                     <h3>Un design soigné</h3>
                     <p>Des interfaces claires, responsives et agréables à utiliser.</p>
                 </article>
 
                 <article class="why-card reveal">
-                    <span class="why-icon" aria-hidden="true">◎</span>
+                    <span class="why-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span>
                     <h3>Un accompagnement clair</h3>
                     <p>Un échange suivi, de l'analyse du besoin jusqu'à la livraison.</p>
                 </article>

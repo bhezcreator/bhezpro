@@ -4,14 +4,47 @@
             <div class="footer-grid">
                 <div class="footer-about">
                     <a href="{{ url('/') }}" wire:navigate class="logo footer-logo">
-                        BHEZ<span>PRO</span><span class="logo-dot">.</span>
+                        <img src="{{ asset('images/logo.jpg') }}" alt="Logo BHEZPRO">
                     </a>
-                    <p>Des idées ambitieuses. Des solutions digitales. Nous concevons des sites et des applications
-                        adaptés à vos besoins.</p>
+
+                    <p>Des idées ambitieuses. Des solutions digitales.
+                        Nous concevons des sites et des applications
+                        adaptés à vos besoins.
+                    </p>
                     <div class="footer-socials">
-                        <a href="#" aria-label="LinkedIn">in</a>
-                        <a href="#" aria-label="GitHub">GH</a>
-                        <a href="#" aria-label="Facebook">fb</a>
+
+                        <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+
+                        <a href="#" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                        <a href="#" aria-label="TikTok" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
                     </div>
                 </div>
 
@@ -28,26 +61,20 @@
                     </ul>
                 </nav>
 
-                <div class="footer-column">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="{{ url('/services') }}" wire:navigate>Développement web</a></li>
-                        <li><a href="{{ url('/services') }}" wire:navigate>Applications mobiles</a></li>
-                        <li><a href="{{ url('/services') }}" wire:navigate>Design UI/UX</a></li>
-                        <li><a href="{{ url('/services') }}" wire:navigate>Identité visuelle</a></li>
-                    </ul>
-                </div>
+                <livewire:frontend..footer-services />
 
                 <div class="footer-column">
                     <h3>Contact</h3>
                     <address>
                         <ul>
                             <li><a href="mailto:contact@bhezpro.com">contact@bhezpro.com</a></li>
-                            <li><a href="tel:+245967373735">+245 967 373 735</a></li>
-                            <li>Kinshasa, RDC</li>
+                            <li><a href="tel:+243967373735">+243 967 373 735</a></li>
+                            <li><a href="tel:+243827431252">+243 827 431 252</a></li>
+                            <li>Kinshasa, République démocratique du Congo</li>
                         </ul>
                     </address>
-                    <a href="{{ url('/devis') }}" wire:navigate class="footer-cta">Demander un devis ↗</a>
+                    <a href="{{ url('/devis') }}" wire:navigate class="footer-cta">Demander un devis <i
+                            class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
 

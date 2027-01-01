@@ -53,6 +53,16 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
             'status' => 'pending',
         ]);
 
+        $mailer->send($data['email'], [
+            'title' => 'Nouveau message de contact',
+            'subject' => $data['subject'],
+            'details' => [
+                'Nom' => $data['name'],
+                'Téléphone' => $data['phone'],
+                'Message' => $data['message'],
+            ],
+        ]);
+
         session()->flash('success', 'Votre message a été envoyé avec succès. Nous vous répondrons dans les meilleurs délais.');
 
         $this->reset(['name', 'email', 'phone', 'subject', 'budget', 'message', 'consent']);
@@ -121,29 +131,29 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
                     <div class="contact-details">
 
                         <div class="contact-detail">
-                            <div class="detail-icon">✉</div>
+                            <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
 
                             <div>
                                 <span>Email</span>
-                                <a href="mailto:contact@BHEZPRO.com">
-                                    contact@BHEZPRO.com
+                                <a href="mailto:contact@bhezpro.com">
+                                    contact@bhezpro.com
                                 </a>
                             </div>
                         </div>
 
                         <div class="contact-detail">
-                            <div class="detail-icon">☎</div>
+                            <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
 
                             <div>
                                 <span>Téléphone</span>
-                                <a href="tel:+243000000000">
-                                    +243 XXX XXX XXX
+                                <a href="tel:+243967373735">
+                                    +243 967 373 735
                                 </a>
                             </div>
                         </div>
 
                         <div class="contact-detail">
-                            <div class="detail-icon">⌖</div>
+                            <div class="detail-icon"><i class="fa-solid fa-map-marker-alt"></i></div>
 
                             <div>
                                 <span>Localisation</span>
@@ -174,174 +184,7 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
 
                     </div>
 
-                    <form wire:submit="submit" class="contact-form">
-
-                        <div class="form-row">
-
-                            <div class="form-group">
-                                <label for="name">Nom complet *</label>
-
-                                <input type="text" id="name" wire:model="name" placeholder="Votre nom"
-                                    autocomplete="name">
-
-                                @error('name')
-                                    <span class="text-red-500 text-sm">
-                                        {{ $message }}
-                                    </span>
-                                @enderror
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Adresse email *</label>
-
-                                <input type="email" id="email" wire:model="email" placeholder="exemple@email.com"
-                                    autocomplete="email">
-
-                                @error('email')
-                                    <span class="text-red-500 text-sm">
-                                        {{ $message }}
-                                    </span>
-                                @enderror
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-row">
-
-                            <div class="form-group">
-                                <label for="phone">Téléphone</label>
-
-                                <input type="tel" id="phone" wire:model="phone" placeholder="+243 ..."
-                                    autocomplete="tel">
-
-                                @error('phone')
-                                    <span class="text-red-500 text-sm">
-                                        {{ $message }}
-                                    </span>
-                                @enderror
-                            </div>
-
-
-                            <div class="form-group">
-                                <label for="subject">Sujet *</label>
-
-                                <select id="subject" wire:model="subject">
-                                    <option value="">Choisir un sujet</option>
-                                    <option value="Création de site web">
-                                        Création de site web
-                                    </option>
-                                    <option value="Application web">
-                                        Application web
-                                    </option>
-                                    <option value="Application mobile">
-                                        Application mobile
-                                    </option>
-                                    <option value="UI/UX Design">
-                                        UI/UX Design
-                                    </option>
-                                    <option value="Maintenance">
-                                        Maintenance
-                                    </option>
-                                    <option value="Autre demande">
-                                        Autre demande
-                                    </option>
-                                </select>
-
-                                @error('subject')
-                                    <span class="text-red-500 text-sm">
-                                        {{ $message }}
-                                    </span>
-                                @enderror
-                            </div>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="budget">Budget estimatif</label>
-
-                            <select id="budget" wire:model="budget">
-                                <option value="">
-                                    Sélectionner votre budget
-                                </option>
-                                <option value="Moins de 500 USD">
-                                    Moins de 500 USD
-                                </option>
-                                <option value="500 - 1 000 USD">
-                                    500 - 1 000 USD
-                                </option>
-                                <option value="1 000 - 3 000 USD">
-                                    1 000 - 3 000 USD
-                                </option>
-                                <option value="Plus de 3 000 USD">
-                                    Plus de 3 000 USD
-                                </option>
-                                <option value="À discuter">
-                                    À discuter
-                                </option>
-                            </select>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="message">Votre message *</label>
-
-                            <textarea id="message" wire:model="message" rows="5" placeholder="Décrivez-nous votre projet..."></textarea>
-
-                            @error('message')
-                                <span class="text-red-500 text-sm">
-                                    {{ $message }}
-                                </span>
-                            @enderror
-
-                        </div>
-
-
-                        <label class="form-consent">
-
-                            <input type="checkbox" wire:model="consent">
-
-                            <span>
-                                J'accepte que mes informations soient utilisées
-                                pour répondre à ma demande.
-                            </span>
-
-                        </label>
-
-                        @error('consent')
-                            <span class="text-red-500 text-sm">
-                                {{ $message }}
-                            </span>
-                        @enderror
-
-
-                        <button type="submit" class="btn btn-primary form-submit" wire:loading.attr="disabled"
-                            wire:target="submit">
-
-                            <span wire:loading.remove wire:target="submit">
-                                Envoyer mon message
-                                <span>→</span>
-                            </span>
-
-                            <span wire:loading wire:target="submit">
-                                Envoi en cours...
-                            </span>
-
-                        </button>
-
-
-                        @if (session()->has('success'))
-                            <p class="form-feedback text-green-600" role="status">
-                                {{ session('success') }}
-                            </p>
-                        @endif
-
-                    </form>
-
+                    <livewire:frontend.contact-form />
                 </div>
 
             </div>
@@ -375,7 +218,7 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
 
                     <span class="step-number">01</span>
 
-                    <div class="step-icon">✉</div>
+                    <div class="step-icon"><i class="fa-solid fa-envelope"></i></div>
 
                     <h3>Vous nous contactez</h3>
 
@@ -391,7 +234,7 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
 
                     <span class="step-number">02</span>
 
-                    <div class="step-icon">⌕</div>
+                    <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
 
                     <h3>Nous échangeons</h3>
 
@@ -407,7 +250,7 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
 
                     <span class="step-number">03</span>
 
-                    <div class="step-icon">↗</div>
+                    <div class="step-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
 
                     <h3>Nous avançons</h3>
 
@@ -447,7 +290,7 @@ new #[Layout('components.layouts.public'), Title('Contact — BHEZPRO')] class e
                 </p>
 
                 <a href="{{ url('/devis') }}" wire:navigate class="btn btn-light">
-                    Présenter mon projet <span>↗</span>
+                    Présenter mon projet <span><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
 
             </div>

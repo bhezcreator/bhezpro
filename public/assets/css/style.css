@@ -96,6 +96,45 @@ html {
     scroll-behavior: smooth;
 }
 
+/* ========================================
+   SCROLLBAR PERSONNALISÉE - BHEZPRO
+======================================== */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* Fond de la scrollbar */
+::-webkit-scrollbar-track {
+    background: var(--gray);
+    border-radius: 10px;
+}
+
+/* Curseur */
+::-webkit-scrollbar-thumb {
+    background: var(--sky);
+    border-radius: 10px;
+    border: 2px solid var(--gray);
+}
+
+/* Survol du curseur */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blue);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sky) var(--gray);
+}
+
+/* Scrollbar horizontale */
+::-webkit-scrollbar:horizontal {
+    height: 8px;
+}
+
 body {
     font-family: var(--font);
     color: var(--navy);
@@ -113,8 +152,8 @@ ul {
 }
 
 .container {
-    width: min(1180px, 90%);
-    margin: auto;
+    width: min(1300px, 92%);
+    margin-inline: auto;
 }
 
 .section-padding {
@@ -147,17 +186,48 @@ ul {
     justify-content: space-between;
 }
 
+/* LOGO HEADER */
 .logo {
-    font: 700 30px var(--heading);
-    letter-spacing: -2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    text-decoration: none;
+    line-height: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.logo span:first-child {
-    color: var(--sky);
+.logo img {
+    display: block;
+    width: 175px;
+    height: 52px;
+    object-fit: contain;
+    object-position: left center;
+    transition: transform 0.3s ease;
 }
 
-.logo-dot {
-    color: var(--orange);
+/* HOVER */
+.logo:hover {
+    opacity: 0.9;
+}
+
+.logo:hover img {
+    transform: scale(1.03);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .logo img {
+        width: 130px;
+        height: 46px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        width: 125px;
+        height: 42px;
+    }
 }
 
 .nav-links {
@@ -179,7 +249,7 @@ ul {
 }
 
 .nav-links .nav-cta {
-    background: var(--navy);
+    background: var(--orange);
     color: white;
     padding: 14px 21px;
 }
@@ -207,11 +277,10 @@ ul {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     margin-left: 24px;
     border: 1px solid currentColor;
-    border-radius: 50%;
     background: transparent;
     color: var(--title);
     cursor: pointer;
@@ -608,7 +677,10 @@ ul {
     color: var(--orange);
 }
 
-/* ---------- Services ---------- */
+
+/* ========================================
+   SERVICES SECTION
+======================================== */
 
 .services {
     background: var(--gray);
@@ -627,21 +699,47 @@ ul {
     margin-bottom: 0;
 }
 
+/* ========================================
+   SERVICES CAROUSEL
+======================================== */
+
+.services-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    display: flex;
+    gap: 24px;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 2px 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.services-grid::-webkit-scrollbar {
+    display: none;
 }
 
 .service-card {
     position: relative;
-    min-width: 0;
-    height: 100%;
-    min-height: 330px;
-    padding: 38px 30px;
-    background: white;
-    border: 1px solid var(--border);
-    transition: .35s;
+    /* pour placer le numéro */
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - 48px) / 3);
+    /* 3 cartes visibles */
+    scroll-snap-align: start;
+
+    padding: 35px 30px;
+    background: var(--white);
+    border-radius: 8px;
+    transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .service-card:hover {
@@ -649,43 +747,52 @@ ul {
     box-shadow: 0 20px 50px rgba(7, 26, 53, .08);
 }
 
+/* Carte mise en avant */
 .service-card.featured {
     background: var(--navy);
-    color: white;
+    color: var(--white);
 }
 
+/* Numéro */
 .service-number {
     position: absolute;
+    top: 35px;
     right: 25px;
-    top: 25px;
-    color: #a7b1c0;
-    font-size: 11px;
+
+    color: var(--orange);
+    font-size: 16px;
 }
 
+/* Icône */
 .service-icon {
     display: grid;
     place-items: center;
+
     width: 55px;
     height: 55px;
+    margin-bottom: 35px;
+
     background: var(--sky-light);
     color: var(--sky);
+
     border-radius: 8px;
     font-size: 25px;
-    margin-bottom: 35px;
 }
 
-.featured .service-icon {
+.service-card.featured .service-icon {
     background: rgba(255, 255, 255, .1);
 }
 
+/* Titre */
 .service-card h3 {
-    font: 600 20px var(--heading);
     margin-bottom: 15px;
+    font: 600 20px var(--heading);
 }
 
+/* Description */
 .service-card p {
-    font-size: 13px;
     color: var(--text);
+    font-size: 13px;
     line-height: 1.8;
 }
 
@@ -693,12 +800,74 @@ ul {
     color: var(--text-light);
 }
 
+/* Lien */
 .service-card a {
     display: inline-block;
     margin-top: 25px;
+
+    color: var(--sky);
     font-size: 11px;
     font-weight: 700;
-    color: var(--sky);
+}
+
+/* ========================================
+   CAROUSEL NAVIGATION
+======================================== */
+
+.carousel-btn {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.carousel-btn:hover {
+    background: var(--sky);
+    color: var(--white);
+    border-color: var(--sky);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+/* Tablette */
+@media (max-width: 992px) {
+    .service-card {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .services-carousel {
+        gap: 8px;
+    }
+
+    .services-grid {
+        gap: 16px;
+    }
+
+    .service-card {
+        flex-basis: 100%;
+        padding: 30px 24px;
+    }
+
+    .carousel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
 }
 
 /* ---------- Expertise ---------- */
@@ -3558,8 +3727,7 @@ ul {
    ========================================================== */
 
 .why-kedev {
-    background: var(--navy);
-    color: var(--white);
+    background: var(--gray);
 }
 
 .why-kedev-grid {
@@ -3596,7 +3764,7 @@ ul {
 .why-card {
     min-width: 0;
     padding: 30px 26px;
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid rgba(0, 11, 126, 0.301);
     background: rgba(255, 255, 255, .04);
     transition: opacity .8s ease, transform .35s ease, border-color .35s;
 }
@@ -4308,14 +4476,36 @@ ul {
         background: var(--title);
     }
 
-    .nav-links .nav-cta {
-        background: var(--blue);
-    }
-
     @media (max-width: 900px) {
         .nav-links {
             background: var(--surface);
         }
+    }
+
+
+    /* Icône CTA */
+    .nav-cta i {
+        margin-left: 8px;
+        margin-right: 0;
+        font-size: 13px;
+    }
+
+    /* Bouton thème */
+    .theme-toggle i {
+        font-size: 19px;
+    }
+
+    .icon-sun {
+        display: none;
+    }
+
+    /* Affichage selon le thème */
+    [data-theme="dark"] .icon-moon {
+        display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+        display: inline-block;
     }
 
     /* Titres et textes bleu nuit */

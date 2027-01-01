@@ -1,3 +1,19 @@
+window.moveServices = function (button, direction) {
+    const carousel = button.closest('.services-carousel')?.querySelector('.services-grid');
+    const card = carousel?.querySelector('.service-card');
+
+    if (!card) return;
+
+    const gap = parseFloat(getComputedStyle(carousel).columnGap) || 0;
+    const max = carousel.scrollWidth - carousel.clientWidth;
+    let left = carousel.scrollLeft + direction * (card.offsetWidth + gap);
+
+    if (direction > 0 && carousel.scrollLeft >= max - 5) left = 0;
+    if (direction < 0 && carousel.scrollLeft <= 5) left = max;
+
+    carousel.scrollTo({ left, behavior: 'smooth' });
+};
+
 /* ==========================================================
    BHEZPRO - SCRIPT PRINCIPAL (compatible wire:navigate)
    Chargé une seule fois : les clics sont délégués à document,
@@ -158,3 +174,6 @@ document.addEventListener("livewire:navigated", () => {
     updateOnScroll();
     initReveal();
 });
+
+
+
